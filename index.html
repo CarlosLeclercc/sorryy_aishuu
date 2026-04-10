@@ -2,111 +2,131 @@
 
 <html>
 <head>
-  <title>I'm Sorry Aishu ❤️</title>
+  <title>Oops Aishu 😅</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <style>
     body {
       margin: 0;
-      background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+      background: #111;
       color: white;
-      font-family: Arial, sans-serif;
+      font-family: Arial;
       text-align: center;
       overflow: hidden;
     }
 
-```
-.container {
-  position: relative;
-  top: 30%;
-  transform: translateY(-50%);
-  padding: 20px;
-}
+    .container {
+      position: relative;
+      top: 30%;
+      transform: translateY(-50%);
+      padding: 20px;
+    }
 
-h1 {
-  font-size: 40px;
-  margin-bottom: 10px;
-  animation: fadeIn 2s ease-in-out;
-}
+    h1 {
+      font-size: 40px;
+      animation: pop 1s ease;
+    }
 
-p {
-  font-size: 18px;
-  line-height: 1.6;
-  opacity: 0;
-  animation: fadeIn 3s ease-in-out forwards;
-  animation-delay: 2s;
-}
+    @keyframes pop {
+      0% {transform: scale(0);}
+      80% {transform: scale(1.2);}
+      100% {transform: scale(1);}
+    }
 
-button {
-  margin-top: 25px;
-  padding: 12px 25px;
-  border: none;
-  background: #ff4d6d;
-  color: white;
-  font-size: 16px;
-  border-radius: 25px;
-  cursor: pointer;
-  opacity: 0;
-  animation: fadeIn 3s ease-in-out forwards;
-  animation-delay: 4s;
-}
+    p {
+      font-size: 18px;
+      margin-top: 10px;
+    }
 
-button:hover {
-  background: #ff1e4d;
-}
+    .meme {
+      font-size: 16px;
+      margin-top: 15px;
+      opacity: 0.8;
+    }
 
-.heart {
-  position: absolute;
-  color: #ff4d6d;
-  font-size: 20px;
-  animation: float 6s linear infinite;
-}
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+    }
 
-@keyframes float {
-  from {transform: translateY(100vh);}
-  to {transform: translateY(-10vh);}
-}
+    .yes {
+      background: #28a745;
+      color: white;
+    }
 
-@keyframes fadeIn {
-  from {opacity: 0;}
-  to {opacity: 1;}
-}
-```
+    .no {
+      background: #dc3545;
+      color: white;
+      position: absolute;
+    }
 
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+      from {transform: translateY(100vh);}
+      to {transform: translateY(-10vh);}
+    }
   </style>
+
 </head>
 
 <body>
 
 <div class="container">
-  <h1>I'm Really Sorry, Aishu 💔</h1>
+  <h1 id="name">Aishu 😅</h1>
 
-  <p id="message">
-    Aishu... I know I hurt you, and I hate myself for it.  
-    You didn’t deserve that, not even a little.  
-    <br><br>
-    You are so important to me, more than I ever express.  
-    And seeing you upset because of me… it breaks me inside.  
-    <br><br>
-    I’m truly sorry. ❤️
+  <p>
+    I MESSED UP 😭<br>
+    I didn't go to the mall with you 🛍️💔<br><br>
+    My crime level: 🚨 VERY HIGH 🚨
   </p>
 
-<button onclick="showMore()">Please Forgive Me 🥺</button>
+  <p class="meme">
+    Me right now: "I will never recover from this mistake" 🤡<br>
+    Also me: begging for forgiveness 🥺
+  </p>
+
+<button class="yes" onclick="forgive()">Forgive me pls 😭</button> <button class="no" id="noBtn">No 😤</button>
 
 </div>
 
+<audio id="popSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio> <audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+
 <script>
-function showMore() {
-  document.getElementById("message").innerHTML =
-  "Aishu... I promise I’ll do better, I’ll understand you more, and I’ll never take you for granted again. ❤️<br><br>I don’t want to lose you… please give me one chance to fix this. 💔➡️❤️";
+// play pop sound on load
+window.onload = () => {
+  document.getElementById("popSound").play();
+};
+
+// forgive button
+function forgive() {
+  document.getElementById("clickSound").play();
+  document.body.innerHTML = "<h1 style='margin-top:40%'>YAYYY 😍❤️<br>Next time pakka mall date 🛍️💖</h1>";
 }
 
+// moving NO button 😆
+let noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.top = Math.random() * 80 + "vh";
+  noBtn.style.left = Math.random() * 80 + "vw";
+});
+
 // floating hearts
-for (let i = 0; i < 30; i++) {
+for (let i = 0; i < 25; i++) {
   let heart = document.createElement("div");
   heart.innerHTML = "❤️";
   heart.className = "heart";
   heart.style.left = Math.random() * 100 + "vw";
-  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+  heart.style.animationDuration = (3 + Math.random() * 4) + "s";
   document.body.appendChild(heart);
 }
 </script>
